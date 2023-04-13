@@ -1,4 +1,4 @@
-# Lua API
+**# Lua API
 
 SuperMod позволяет использовать Lua-скрипты в модах для расширения функционала игры.
 Инструкция по загрузке Lua-скрипта находится на странице [Модлоадер](Модлоадер)
@@ -13,12 +13,12 @@ SuperMod позволяет использовать Lua-скрипты в мо�
 
 1. Скачать supermod-sdk.zip нужной версии. Последняя [тут](https://github.com/zziger/supercow-mod/releases/latest/download/supermod-sdk.zip)
 2. Распаковать папку в любое место на диске
-3. В Visual Studio Code в разделе Extensions скачать плагин **Lua** от **sumneko** 
-<br/><br/><img width="303" alt="lua-plugin" src="https://user-images.githubusercontent.com/27638710/231899665-a75cc76b-2d4d-4dbb-96f0-075d7075a30f.png"><br/><br/>
-4. Открыть настройки Visual Studio Code 
-<br/><br/><img width="324" alt="vsc-extensions" src="https://user-images.githubusercontent.com/27638710/231899919-3d4cf660-a19c-4b00-94d3-848affef99d7.png"><br/><br/>
-5. В поиск по настройкам вписать `@ext:sumneko.lua Library`, найти параметр **Lua > Workspace: Library** 
-<br/><br/><img width="1235" alt="add-library" src="https://user-images.githubusercontent.com/27638710/231900008-110fb2a7-6892-41d6-905d-48a00b20f7ee.png"><br/><br/>
+3. В Visual Studio Code в разделе Extensions скачать плагин **Lua** от **sumneko**
+   <br/><br/><img width="303" alt="lua-plugin" src="https://user-images.githubusercontent.com/27638710/231899665-a75cc76b-2d4d-4dbb-96f0-075d7075a30f.png"><br/><br/>
+4. Открыть настройки Visual Studio Code
+   <br/><br/><img width="324" alt="vsc-extensions" src="https://user-images.githubusercontent.com/27638710/231899919-3d4cf660-a19c-4b00-94d3-848affef99d7.png"><br/><br/>
+5. В поиск по настройкам вписать `@ext:sumneko.lua Library`, найти параметр **Lua > Workspace: Library**
+   <br/><br/><img width="1235" alt="add-library" src="https://user-images.githubusercontent.com/27638710/231900008-110fb2a7-6892-41d6-905d-48a00b20f7ee.png"><br/><br/>
 6. Нажать **Add item**
 7. Вписать путь к распакованной папке, и нажать **OK**
 </details>
@@ -508,4 +508,223 @@ end, 10000)
 ```
 Будет выводить "Привет!" в консоль **каждые** две секунды в течении 10 секунд (через 10 секунд таймер выводящий "Привет!" отменяется)
 </blockquote></details>
+
+<br/><br/>
+## Модуль `config`
+
+Этот модуль позволяет сохранять определенные данные в файл конфигурации
+
+**Подключение модуля:**
+```lua
+local config = require("config")
+```
+
+> ⚠️ **Методы, отделённые от `config` с помощью `:` вместо `.` должны быть выполнены на конкретном обьекте конфигурации, а не на самом `config`.<br>
+> Например, метод `config:getString` в реальном коде может быть вызван как `config.mod:getString`.<br>
+> См. примеры отдельных методов для лучшего понимания.**
+
+
+### `config.mod`
+
+В этом параметре расположен приватный объект конфигурации для текущего мода.
+Конфигурация в этом обьекте нужна только для использования скриптами мода и не используется самим SuperMod
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local config = require("config")
+
+config.mod:set("test", 123)
+config.save()
+```
+Записывает значение `123` в ключ `test`
+</blockquote></details>
+
+<hr/>
+
+### `config.save`
+
+Сохраняет весь файл конфигурации. Если не выполнить - после перезапуска игры данных не будет 
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local config = require("config")
+
+config.mod:set("test", 123)
+config.save()
+```
+Записывает значение `123` в ключ `test` и сохраняет конфигурацию
+</blockquote></details>
+
+<hr/>
+
+### `config:set`
+
+Записывает значение в объект конфигурции по заданному ключу
+
+**Аргументы**
+
+| Название аргумента | Тип                      | Обязателен? | Описание                    |
+|--------------------|--------------------------|-------------|-----------------------------|
+| key                | Строка                   | Да          | Ключ в обьекте конфигурации |
+| value              | Строка, число или булеан | Да          | Записываемое значение       |
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local config = require("config")
+
+config.mod:set("test", 123)
+config.save()
+print(config.mod:getNumber("test"))
+```
+Записывает в конфиг значение `123` по ключу `test`, получает его из конфига и выводит в консоль
+</blockquote></details>
+
+<hr/>
+
+### `config:has`
+
+Проверяет, существует ли значение в объекте конфигурции по заданному ключу.
+Возвращает `true` если значение существует, или `false` если нет.
+
+**Аргументы**
+
+| Название аргумента | Тип                      | Обязателен? | Описание                    |
+|--------------------|--------------------------|-------------|-----------------------------|
+| key                | Строка                   | Да          | Ключ в обьекте конфигурации |
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local config = require("config")
+
+if not config.mod:has("test") then
+   config.mod:set("test", 123)
+   config.save()
+end
+```
+Если в конфиге нет значения по ключу `test` - записывает по нему значение `123`
+</blockquote></details>
+
+<hr/>
+
+### `config:getString`
+
+Получает строковое значение из обьекта конфигурации по заданному ключу
+
+**Аргументы**
+
+| Название аргумента | Тип    | Обязателен? | Описание                    |
+|--------------------|--------|-------------|-----------------------------|
+| key                | Строка | Да          | Ключ в обьекте конфигурации |
+
+**Возвращает**
+
+Строка - Записанное в конфигурации значение или пустую строку, если значение отсутствует
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local config = require("config")
+
+print(config.mod:getString("test"))
+```
+Выводит в консоль строковое значение, которое хранится по ключу `test`
+</blockquote></details>
+
+<hr/>
+
+### `config:getNumber`
+
+Получает численное значение из обьекта конфигурации по заданному ключу
+
+**Аргументы**
+
+| Название аргумента | Тип    | Обязателен? | Описание                    |
+|--------------------|--------|-------------|-----------------------------|
+| key                | Строка | Да          | Ключ в обьекте конфигурации |
+
+**Возвращает**
+
+Число - Записанное в конфигурации значение или 0, если значение отсутствует
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local config = require("config")
+
+print(config.mod:getNumber("test"))
+```
+Выводит в консоль численное значение, которое хранится по ключу `test`
+</blockquote></details>
+
+<hr/>
+
+### `config:getBoolean`
+
+Получает булево значение из обьекта конфигурации по заданному ключу
+
+**Аргументы**
+
+| Название аргумента | Тип    | Обязателен? | Описание                    |
+|--------------------|--------|-------------|-----------------------------|
+| key                | Строка | Да          | Ключ в обьекте конфигурации |
+
+**Возвращает**
+
+Булеан - Записанное в конфигурации значение или false, если значение отсутствует
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local config = require("config")
+
+print(config.mod:getBoolean("test"))
+```
+Выводит в консоль булево значение, которое хранится по ключу `test`
+</blockquote></details>
+
+
+
+<hr/>
+
+### `config:getObject`
+
+Получает вложенный объект из обьекта конфигурации по заданному ключу
+
+**Аргументы**
+
+| Название аргумента | Тип    | Обязателен? | Описание                    |
+|--------------------|--------|-------------|-----------------------------|
+| key                | Строка | Да          | Ключ в обьекте конфигурации |
+
+**Возвращает**
+
+Объект - Вложенный объект
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local config = require("config")
+
+local nested = config.mod:getObject("testObject")
+
+nested:set("test", 123)
+config.save()
+print(nested:getNumber("test"))
+```
+Записывает значение `123` по ключу `test` во вложенный объект `testObject` 
+</blockquote></details>
+
+
 
