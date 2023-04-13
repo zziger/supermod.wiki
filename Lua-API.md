@@ -278,9 +278,9 @@ log.game("Тестовое сообщение")
 <summary><b>Пример</b></summary><br/><blockquote>
 
 ```lua
-log.game(math.clamp(0.4, 0, 1))
-log.game(math.clamp(-2, 0, 1))
-log.game(math.clamp(1.1, 0, 1))
+print(math.clamp(0.4, 0, 1))
+print(math.clamp(-2, 0, 1))
+print(math.clamp(1.1, 0, 1))
 ```
 Выводит в консоль числа: 0.4, 0, 1
 </blockquote></details>
