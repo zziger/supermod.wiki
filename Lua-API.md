@@ -4,6 +4,26 @@ SuperMod позволяет использовать Lua-скрипты в мо�
 Инструкция по загрузке Lua-скрипта находится на странице [Модлоадер](Модлоадер)
 
 <br/><br/>
+## Настройка SDK
+
+Для удобной разработки модов SuperMod включает в себя SDK для Visual Studio Code, которое предоставляет подсказки по существующим функциям и параметрам в API.
+
+<details>
+<summary><b>Шаги установки SDK</b></summary><br/>
+
+1. Скачать supermod-sdk.zip нужной версии. Последняя [тут](https://github.com/zziger/supercow-mod/releases/latest/download/supermod-sdk.zip)
+2. Распаковать папку в любое место на диске
+3. В Visual Studio Code в разделе Extensions скачать плагин **Lua** от **sumneko** 
+<br/><br/><img width="303" alt="lua-plugin" src="https://user-images.githubusercontent.com/27638710/231899665-a75cc76b-2d4d-4dbb-96f0-075d7075a30f.png"><br/><br/>
+4. Открыть настройки Visual Studio Code 
+<br/><br/><img width="324" alt="vsc-extensions" src="https://user-images.githubusercontent.com/27638710/231899919-3d4cf660-a19c-4b00-94d3-848affef99d7.png"><br/><br/>
+5. В поиск по настройкам вписать `@ext:sumneko.lua Library`, найти параметр **Lua > Workspace: Library** 
+<br/><br/><img width="1235" alt="add-library" src="https://user-images.githubusercontent.com/27638710/231900008-110fb2a7-6892-41d6-905d-48a00b20f7ee.png"><br/><br/>
+6. Нажать **Add item**
+7. Вписать путь к распакованной папке, и нажать **OK**
+</details>
+
+<br/><br/>
 ## Доступные глобальные коллбеки
 
 При объявлении функций с определенными названиями SuperMod будет вызывать их автоматически в определенных условиях
@@ -274,6 +294,10 @@ log.game("Тестовое сообщение")
 | from               | Число | Да          | Минимальное значение  |
 | to                 | Число | Да          | Максимальное значение |
 
+**Возвращает**
+
+Число - Результат
+
 <details>
 <summary><b>Пример</b></summary><br/><blockquote>
 
@@ -291,6 +315,10 @@ print(math.clamp(1.1, 0, 1))
 ### `game.isGameLoaded`
 
 Возвращает `true`, если игра уже загружена. Иначе, возвращает `false`.
+
+**Возвращает**
+
+Булево - Загружена ли уже игра
 
 <details>
 <summary><b>Пример</b></summary><br/><blockquote>
@@ -480,6 +508,4 @@ end, 10000)
 ```
 Будет выводить "Привет!" в консоль **каждые** две секунды в течении 10 секунд (через 10 секунд таймер выводящий "Привет!" отменяется)
 </blockquote></details>
-
-
 
