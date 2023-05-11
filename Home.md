@@ -1,1 +1,4 @@
-Welcome to the supercow-mod wiki!
+Добро пожаловать в документацию SuperMod.
+
+Выберите тему в меню справа.
+
