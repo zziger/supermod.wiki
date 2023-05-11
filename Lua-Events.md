@@ -88,7 +88,7 @@ end)
 
 | Название | Тип | Описание |
 | --- | --- | --- |
-| modInfo | Обьект [ModInfo](#modinfo) | Информация о загруженном моде |
+| modInfo | Обьект [ModInfo](Lua-API#modinfo) | Информация о загруженном моде |
 
 <details>
 <summary><b>Пример</b></summary><br/><blockquote>
@@ -110,7 +110,7 @@ end)
 
 | Название | Тип | Описание |
 | --- | --- | --- |
-| modInfo | Обьект [ModInfo](#modinfo) | Информация о выгруженном моде |
+| modInfo | Обьект [ModInfo](Lua-API#modinfo) | Информация о выгруженном моде |
 
 <details>
 <summary><b>Пример</b></summary><br/><blockquote>
