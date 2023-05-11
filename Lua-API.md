@@ -520,6 +520,8 @@ local imgui = require("imgui")
 Это обёртка над API библиотеки [Dear ImGui](https://github.com/ocornut/imgui).
 Названия методов сохранены, `->` в C++ становится `:` в Lua
 
+Для отрисовки компонентов внутри меню мода, используйте [renderUi](#renderui)
+
 В местах, где ImGui ожидает буффер или ссылку на данные используйте `ffi.new("тип данных[1]")` для инициализации буффера.
 Для большей информации, см. [LuaJIT Docs](https://luajit.org/ext_ffi_api.html#create)
 
