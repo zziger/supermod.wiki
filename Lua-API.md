@@ -724,3 +724,653 @@ print(nested:getNumber("test"))
 Записывает значение `123` по ключу `test` во вложенный объект `testObject` 
 </blockquote></details>
 
+<br/><br/>
+# Модуль `memory`
+
+Этот модуль позволяет взаимодействовать с памятью, считывать и записывать данные различных типов.
+
+**Подключение модуля:**
+```lua
+local memory = require("memory")
+```
+
+## `memory.at`
+
+Создает новый объект Memory по заданному адресу или паттерну.
+
+**Аргументы**
+
+| Название аргумента | Тип                  | Обязателен? | Описание                                        |
+|--------------------|----------------------|-------------|-------------------------------------------------|
+| location           | Число или строка     | Да          | Паттерн или адрес в памяти                      |
+
+**Возвращает**
+
+Объект Memory.
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:add`
+
+Возвращает новый объект `memory`, добавляя указанный смещение к адресу
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                                |
+|--------------------|---------|-------------|---------------------------------------------------------|
+| offset             | Число   | Да          | Смещение от прошлого адреса (в байтах)                  |
+
+**Возвращает**
+
+Объект `memory` - новый объект memory с адресом, смещённым на указанное количество байтов
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local newMemory = memory:add(4)
+-- В этом случае, newMemory будет указывать на адрес, смещённый на 4 байта от исходного адреса memory
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:getFunction`
+
+Возвращает функцию по текущему адресу
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                     |
+|--------------------|---------|-------------|----------------------------------------------|
+| functionType       | C-тип | Да          | Тип функции в виде C-декларации              |
+
+**Возвращает**
+
+Функция - функция, находящаяся по текущему адресу в памяти
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local func = memory:getFunction("int (*)()")
+-- В этом случае, func будет функцией, находящейся по текущему адресу в памяти memory
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:getAs`
+
+Возвращает указатель в виде указанного типа
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                     |
+|--------------------|---------|-------------|----------------------------------------------|
+| type               | C-тип | Да          | Тип данных в виде C-декларации               |
+
+**Возвращает**
+
+C-данные - указатель на данные в памяти, интерпретированные в виде указанного типа
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local data = memory:getAs("int")
+-- В этом случае, data будет указателем на данные в памяти, интерпретированные как int
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:call`
+
+Вызывает функцию по текущему адресу
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                     |
+|--------------------|---------|-------------|----------------------------------------------|
+| functionType       | C-тип | Да          | Тип функции в виде C-декларации              |
+| ...                | any     | Нет         | Аргументы функции                            |
+
+**Возвращает**
+
+any - результат вызова функции
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory =```lua
+require("memory")
+local result = memory:call("int (*)()")
+-- В этом случае, result будет результатом вызова функции, находящейся по текущему адресу в памяти memory
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readAs`
+
+Читает данные по адресу, используя указанный тип
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                     |
+|--------------------|---------|-------------|----------------------------------------------|
+| type               | C-тип | Да          | Тип данных в виде C-декларации               |
+
+**Возвращает**
+
+C-данные - данные, прочитанные по текущему адресу в памяти, интерпретированные в виде указанного типа
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local data = memory:readAs("int")
+-- В этом случае, data будут данными, прочитанными по текущему адресу в памяти memory, интерпретированными как int
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readOffset`
+
+Читает адрес (int32) по текущему адресу и возвращает объект `memory` с новым адресом
+
+**Возвращает**
+
+Объект `memory` - новый объект memory с адресом, прочитанным по текущему адресу в памяти
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local newMemory = memory:readOffset()
+-- В этом случае, newMemory будет объектом memory с адресом, прочитанным по текущему адресу в памяти memory
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readNearCall`
+
+Читает инструкцию вызова по относительному адресу (opcode E8) и возвращает объект Memory с адресом вызываемой функции.
+
+**Возвращает**
+
+Объект Memory.
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+local callMem = mem:readNearCall()  -- Читаем инструкцию вызова и получаем новый объект Memory
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readInt64` / `memory:readLong`
+
+Читает int64 число по текущему адресу (8 байт)
+
+**Возвращает**
+
+Число.
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+local number = mem:readInt64()  -- Читаем int64 по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readInt32` / `memory:readInt` / `memory:readDword`
+
+Читает int32 число по текущему адресу (4 байта)
+
+**Возвращает**
+
+Число.
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+local number = mem:readInt32()  -- Читаем int32 по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readInt16` / `memory:readShort` / `memory:readWord`
+
+Читает int16 число по текущему адресу (2 байта)
+
+**Возвращает**
+
+Число.
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+local number = mem:readInt16()  -- Читаем int16 по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readInt8` / `memory:readByte` / `memory:readChar`
+
+Читает int8 число по текущему адресу (1 байт)
+
+**Возвращает**
+
+Число.
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+local number = mem:readInt8()  -- Читаем int8 по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readFloat` / `memory:readSingle`
+
+Читает float (число с плавающей точкой) по текущему адресу (4 байта)
+
+**Возвращает**
+
+Число.
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+local number = mem:readFloat()  -- Читаем float по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readDouble`
+
+Читает double (число с плавающей точкой) по текущему адресу (8 байт)
+
+**Возвращает**
+
+Число.
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678local number = mem:readDouble()  -- Читаем double по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readBool`
+
+Читает bool по текущему адресу (4 байта)
+
+**Возвращает**
+
+Логическое значение (boolean).
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+local boolValue = mem:readBool()  -- Читаем bool по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readSBool`
+
+Читает короткий bool по текущему адресу (1 байт)
+
+**Возвращает**
+
+Логическое значение (boolean).
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+local boolValue = mem:readSBool()  -- Читаем короткий bool по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:readString`
+
+Читает строку по текущему адресу
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                                |
+|--------------------|---------|-------------|---------------------------------------------------------|
+| length             | Число   | Нет         | Длина строки, если не указана - читает до NULL байта    |
+
+**Возвращает**
+
+Строка.
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+local string = mem:readString(10)  -- Читаем строку длиной 10 символов по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:writeInt64` / `memory:writeLong`
+
+Записывает int64 число по текущему адресу (8 байт)
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                                |
+|--------------------|---------|-------------|---------------------------------------------------------|
+| value              | Число   | Да          | Значение, которое нужно записать                        |
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+mem:writeInt64(1234567890)  -- Записываем int64 значение по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+## `memory:writeInt32` / `memory:writeInt` / `memory:writeDword`
+
+Записывает int32 число по текущему адресу (4 байта)
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                                |
+|--------------------|---------|-------------|---------------------------------------------------------|
+| value              | Число   | Да          | Значение, которое нужно записать                        |
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+mem:writeInt32(123456)  -- Записываем int32 значение по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:writeInt16` / `memory:writeShort` / `memory:writeWord`
+
+Записывает int16 число по текущему адресу (2 байта)
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                                |
+|--------------------|---------|-------------|---------------------------------------------------------|
+| value              | Число   | Да          | Значение, которое нужно записать                        |
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+mem:writeInt16(1234)  -- Записываем int16 значение по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:writeInt8` / `memory:writeByte` / `memory:writeChar`
+
+Записывает int8 число по текущему адресу (1 байт)
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                                |
+|--------------------|---------|-------------|---------------------------------------------------------|
+| value              | Число   | Да          | Значение, которое нужно записать                        |
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+mem:writeInt8(123)  -- Записываем int8 значение по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:writeFloat` / `memory:writeSingle`
+
+Записывает float (число с плавающей точкой) по текущему адресу (4 байта)
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                                |
+|--------------------|---------|-------------|---------------------------------------------------------|
+| value              | Число   | Да          | Значение, которое нужно записать                        |
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+mem:writeFloat(123.456)  -- Записываем float значение по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:writeDouble`
+
+Записывает double (число с плавающей точкой) по текущему адресу (8 байт)
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                                |
+|--------------------|---------|-------------|---------------------------------------------------------|
+| value              | Число   | Да          | Значение, которое нужно записать                        |
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+mem:writeDouble(123.456789)  -- Записываем double значение по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:writeString`
+
+Записывает строку по текущему адресу
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                                |
+|--------------------|---------|-------------|---------------------------------------------------------|
+| string             | Строка  | Да          | Строка, которую нужно записать                          |
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local mem = memory.at(0x12345678)  -- Создаем новый объект Memory по адресу 0x12345678
+mem:writeString("Привет, мир!")  -- Записываем строку по текущему адресу
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory.toU16`
+
+Конвертирует UTF8 строку (char*) в UTF16 строку (wchar_t*)
+
+**Аргументы**
+
+| Название аргумента | Тип             | Обязателен? | Описание                                         |
+|--------------------|-----------------|-------------|--------------------------------------------------|
+| str                | Строка / C-данные | Да          | Строка, которую нужно конвертировать            |
+
+**Возвращает**
+
+C-данные - сконвертированная строка
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local utf16Str = memory.toU16("Привет, мир!")  -- Конвертируем строку в UTF16
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory.toU16Array`
+
+Конвертирует UTF8 строку (char*) в массив UTF-16 байтов (полезно для ffi.new с wchar_t)
+
+**Аргументы**
+
+| Название аргумента | Тип             | Обязателен? | Описание                                         |
+|--------------------|-----------------|-------------|--------------------------------------------------|
+| str                | Строка / C-данные | Да          | Строка, которую нужно конвертировать            |
+
+**Возвращает**
+
+Массив чисел - сконвертированная строка в формате массива байтов
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local utf16Array = memory.toU16Array("Привет, мир!")  -- Конвертируем строку в массив UTF16 байтов
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory.toU8`
+
+Конвертирует UTF16 строку (wchar_t*) в UTF8 строку (char*)
+
+**Аргументы**
+
+| Название аргумента | Тип             | Обязателен? | Описание                                         |
+|--------------------|-----------------|-------------|--------------------------------------------------|
+| str                | Строка / C-данные | Да          | Строка, которую нужно конвертировать            |
+
+**Возвращает**
+
+C-данные - сконвертированная строка
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+local utf8Str = memory.toU8(utf16Str)  -- Конвертируем строку из UTF16 в UTF8
+```
+</blockquote></details>
+
+<hr/>
+
+## `memory:hook`
+
+Регистрирует хук-функцию на текущий адрес
+
+**Аргументы**
+
+| Название аргумента | Тип     | Обязателен? | Описание                                     |
+|--------------------|---------|-------------|----------------------------------------------|
+| type               | C-тип   | Да          | Тип данных для хука                          |
+| fn                 | Функция | Да          | Функция, которая будет выполнена             |
+
+**Возвращает**
+
+Hook - объект хука, содержащий поля `destroyed` (был ли хук удалён), `orig` (оригинальная функция), и метод `destroy` (удаляет и деактивирует хук).
+
+<details>
+<summary><b>Пример</b></summary><br/><blockquote>
+
+```lua
+local memory = require("memory")
+
+local hook;
+hook = memory.at("55 8B EC 51 0F B6 45"):hook("int32_t (__cdecl *)(char)", function(a1)
+    print("Хук выполнен!")
+    return hook.orig(a1);
+end)
+-- Выводит "Хук выполнен!" в консоль каждый раз когда игра скрывает или показывает курсор мыши
+```
+</blockquote></details>
+
