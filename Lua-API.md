@@ -534,6 +534,29 @@ local imgui = require("imgui")
 Для большей информации, см. [LuaJIT Docs](https://luajit.org/ext_ffi_api.html#create)
 
 <br/><br/>
+# Модуль `events`
+
+Этот модуль позволяет подписываться на ивенты 
+
+**Подключение модуля и пример использования:**
+```lua
+local events = require("events")
+events.on("_unload", function()
+    print("Мод выгружен!")
+end)
+```
+
+Для списка всех ивентов см. [Lua Events](Lua-Events)
+
+Это обёртка над API библиотеки [Dear ImGui](https://github.com/ocornut/imgui).
+Названия методов сохранены, `->` в C++ становится `:` в Lua
+
+Для отрисовки компонентов внутри меню мода, используйте [renderUi](#renderui)
+
+В местах, где ImGui ожидает буффер или ссылку на данные используйте `ffi.new("тип данных[1]")` для инициализации буффера.
+Для большей информации, см. [LuaJIT Docs](https://luajit.org/ext_ffi_api.html#create)
+
+<br/><br/>
 # Модуль `config`
 
 Этот модуль позволяет сохранять определенные данные в файл конфигурации
